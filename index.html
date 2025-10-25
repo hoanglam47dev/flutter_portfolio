@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0070f3">
+    <meta name="description" content="Flutter Developer Portfolio - Nguyen Hoang Lam">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* Contact text wrapping */
+        .contact-text {
+            word-break: break-all;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <title>Nguyen Hoang Lam - Flutter Developer</title>
+</head>
+
+<body class="font-sans text-gray-900 dark:text-white bg-white dark:bg-dark-background transition-colors duration-300">
+    <!-- Dark mode background gradients -->
+    <div class="fixed inset-0 -z-10 opacity-0 dark:opacity-100 transition-opacity duration-500 pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10"></div>
+    </div>
+
+    <!-- Header -->
+    <header
+        class="fixed w-full top-0 z-50 bg-white/95 dark:bg-dark-background/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <span class="text-xl font-extrabold">Flutter Developer</span>
+                    <span class="text-primary text-2xl ml-1">●</span>
+                </div>
+                <ul class="hidden md:flex space-x-8">
+                    <li>
+                        <a href="#features"
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Showcase</a>
+                    </li>
+                    <li>
+                        <a href="#about"
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">About</a>
+                    </li>
+                    <li>
+                        <a href="#education"
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Education</a>
+                    </li>
+                    <li>
+                        <a href="#skills"
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Skills</a>
+                    </li>
+                    <li>
+                        <a href="#experience"
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Experience</a>
+                    </li>
+                    <li>
+                        <a href="#projects"
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Projects</a>
+                    </li>
+                    <li>
+                        <a href="#contact"
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Contact</a>
+                    </li>
+                </ul>
+                <div class="flex items-center space-x-4">
+                    <button id="themeToggle" class="">
+                        <i class="fa-solid fa-moon text-gray-600 dark:text-gray-400"></i>
+                    </button>
+                    <button class="md:hidden p-2" id="menuToggle">
+                        <div class="w-6 h-5 flex flex-col justify-between">
+                            <span class="w-full h-0.5 bg-gray-600 dark:bg-gray-400 transition-all"></span>
+                            <span class="w-full h-0.5 bg-gray-600 dark:bg-gray-400 transition-all"></span>
+                            <span class="w-full h-0.5 bg-gray-600 dark:bg-gray-400 transition-all"></span>
+                        </div>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-white dark:bg-dark-background z-50 transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="container mx-auto px-4 h-full flex flex-col">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <span class="text-xl font-extrabold">Nguyen Hoang Lam</span>
+                    <span class="text-primary text-2xl ml-1">●</span>
+                </div>
+                <button id="closeMenu" class="p-2">
+                    <i class="fa-solid fa-square-xmark text-gray-600 dark:text-gray-400 text-2xl"></i>
+                </button>
+            </div>
+            <ul class="flex-1 flex flex-col justify-center items-center space-y-8">
+                <li>
+                    <a href="#features"
+                        class="text-2xl text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Showcase</a>
+                </li>
+                <li>
+                    <a href="#About"
+                        class="text-2xl text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">About</a>
+                </li>
+                <li>
+                    <a href="#education"
+                        class="text-2xl text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Education</a>
+                </li>
+                <li>
+                    <a href="#skills"
+                        class="text-2xl text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Skills</a>
+                </li>
+                <li>
+                    <a href="#experience"
+                        class="text-2xl text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Experience</a>
+                </li>
+                <li>
+                    <a href="#projects"
+                        class="text-2xl text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Projects</a>
+                </li>
+                <li>
+                    <a href="#contact"
+                        class="text-2xl text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    <span
+                        class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Flutter
+                        Mobile Developer</span> Building High-Quality Applications
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-8">
+                    Passionate about creating <strong>scalable and maintainable mobile applications</strong> with
+                    Flutter,
+                    focusing on performance and user experience. Aspiring to become a Mobile Team Leader and Fullstack
+                    Developer.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="#projects"
+                        class="px-8 py-3 bg-primary text-white rounded-lg shadow-lg hover:bg-blue-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-blue-300/30 dark:hover:shadow-blue-500/20 shadow-blue-200/20 dark:shadow-blue-700/10">
+                        View Projects
+                    </a>
+                    <a href="#about"
+                        class="px-8 py-3 bg-white dark:bg-dark-background-secondary text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-lg hover:border-gray-900 dark:hover:border-white transition-colors">About
+                        me</a>
+                </div>
+                <div class="bg-gray-100 dark:bg-dark-background-secondary rounded-lg overflow-hidden shadow-lg max-w-2xl mx-auto"
+                    id="terminal-container">
+                    <div class="flex items-center space-x-2 p-3 bg-gray-200 dark:bg-dark-background">
+                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                    </div>
+                    <div class="p-6 font-mono terminal-content">
+                        <span class="text-green-500">$</span> <span
+                            class="command-text text-gray-900 dark:text-white"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features"
+        class="py-24 bg-gray-50 dark:bg-dark-background-secondary  translate-y-4 transition-all duration-500 opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">What's in my Toolkit</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 text-center mb-16">
+                Everything needed to build amazing mobile applications.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature Card 1 -->
+                <div
+                    class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-paintbrush text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Cross-Platform Development</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Building native-like mobile apps for both iOS and
+                        Android
+                        using Flutter, ensuring consistent user experience
+                        across all platforms.</p>
+                </div>
+                <!-- Feature Card 2 -->
+                <div
+                    class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-code text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">State Management</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Implementing robust state management solutions like
+                        Provider, Bloc, or Riverpod for scalable mobile applications.</p>
+                </div>
+                <!-- Feature Card 3 -->
+                <div
+                    class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-bolt text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">API Integration</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Connecting mobile apps with REST APIs, GraphQL, and
+                        real-time databases for dynamic content and user interactions.</p>
+                </div>
+                <!-- Feature Card 4 -->
+                <div
+                    class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-mobile-alt text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Mobile UI/UX</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Creating intuitive and engaging mobile interfaces that
+                        follow platform guidelines and provide excellent user experiences.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 translate-y-4 transition-all duration-500 opacity-0">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">About Me</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-400 mb-6">
+                        I'm a Flutter mobile developer with over 3 years of experience building enterprise-level mobile
+                        applications.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        My goal is to become a Mobile Team Leader, building high-quality applications using Flutter with
+                        a focus on
+                        performance, scalability, and maintainability. I also aim to expand my skills to become a
+                        Fullstack Developer
+                        to have a more comprehensive perspective in system and product development.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        I specialize in developing complex mobile applications including e-commerce, payment solutions,
+                        pharmacy management,
+                        and retail management systems. My expertise includes Flutter, Dart, Firebase, API integration,
+                        state management,
+                        and creating scalable mobile architectures.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact"
+                            class="px-8 py-3 bg-primary text-white rounded-lg shadow-lg hover:bg-blue-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-blue-300/30 dark:hover:shadow-blue-500/20 shadow-blue-200/20 dark:shadow-blue-700/10 text-center">
+                            Contact Me
+                        </a>
+                        <a href="#"
+                            class="px-8 py-3 bg-white dark:bg-dark-background-secondary text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-lg hover:border-gray-900 dark:hover:border-white transition-colors text-center">Download
+                            Resume</a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div
+                        class="w-72 h-72 mx-auto animate-morph bg-gradient-to-br from-primary via-secondary to-accent rounded-full relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-primary/50 via-secondary/50 to-accent/50 rounded-full blur-2xl animate-morph">
+                        </div>
+                        <img src="assets/avatar.jpg" alt="Profile Photo"
+                            class="absolute inset-0 w-full h-full object-cover z-10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education"
+        class="py-24 bg-gray-50 dark:bg-dark-background-secondary translate-y-4 transition-all duration-500 opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Education</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 text-center mb-16">
+                Academic background and qualifications
+            </p>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- University Card -->
+                    <div
+                        class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-6">
+                                <i class="fa-solid fa-graduation-cap text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Bachelor's Degree</h3>
+                                <p class="text-gray-600 dark:text-gray-400">2014 - 2020</p>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold text-primary mb-4">Hanoi University of Science and Technology
+                        </h4>
+                        <div class="space-y-2">
+                            <p class="text-gray-600 dark:text-gray-400">
+                                Faculty of Information Technology
+                            </p>
+                            <p class="text-gray-600 dark:text-gray-400">
+                                Major: Information Systems Design & Management
+                            </p>
+                            <p class="text-gray-600 dark:text-gray-400">
+                                Graduation Classification: Good, GPA: 7.21/10
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- High School Card -->
+                    <div
+                        class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-6">
+                                <i class="fa-solid fa-school text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">ThaiBinh gifted
+                                    highschool
+                                </h3>
+                                <p class="text-gray-600 dark:text-gray-400">2011 - 2014</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <p class="text-gray-600 dark:text-gray-400">
+                                Specialized in Mathematics and Science
+                            </p>
+                            <p class="text-gray-600 dark:text-gray-400">
+                                Achieved excellent academic results
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills"
+        class="py-24 bg-gray-50 dark:bg-dark-background-secondary translate-y-4 transition-all duration-500 opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">My Skills</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 text-center mb-16">Technologies and tools I use to bring
+                products to life</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="bg-white dark:bg-dark-background p-8 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-brands fa-mobile-alt text-blue-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Flutter</h3>
+                    <div class="w-full h-2 bg-gray-200 dark:bg-dark-background rounded-full overflow-hidden">
+                        <div class="w-[95%] h-full bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 2 -->
+                <div class="bg-white dark:bg-dark-background p-8 rounded-lg">
+                    <div class="w-16 h-16 bg-orange-500/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-code text-orange-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Dart</h3>
+                    <div class="w-full h-2 bg-gray-200 dark:bg-dark-background rounded-full overflow-hidden">
+                        <div class="w-[95%] h-full bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 3 -->
+                <div class="bg-white dark:bg-dark-background p-8 rounded-lg">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-database text-purple-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Firebase</h3>
+                    <div class="w-full h-2 bg-gray-200 dark:bg-dark-background rounded-full overflow-hidden">
+                        <div class="w-[90%] h-full bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 4 -->
+                <div class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-cogs text-green-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">State Management</h3>
+                    <div class="w-full h-2 bg-gray-200 dark:bg-dark-background rounded-full overflow-hidden">
+                        <div class="w-[90%] h-full bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 5 -->
+                <div class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-mobile-screen-button text-red-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Mobile UI/UX</h3>
+                    <div class="w-full h-2 bg-gray-200 dark:bg-dark-background rounded-full overflow-hidden">
+                        <div class="w-[90%] h-full bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 6 -->
+                <div class="bg-white dark:bg-dark-background p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-yellow-500/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-plug text-yellow-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">API Integration</h3>
+                    <div class="w-full h-2 bg-gray-200 dark:bg-dark-background rounded-full overflow-hidden">
+                        <div class="w-[85%] h-full bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience" class="py-24 translate-y-4 transition-all duration-500 opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Work Experience</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 text-center mb-16">
+                My professional journey and key achievements
+            </p>
+
+            <div class="max-w-6xl mx-auto">
+                <!-- NextPay Experience -->
+                <div class="mb-16">
+                    <div class="bg-white dark:bg-dark-background rounded-xl shadow-lg p-8">
+                        <!-- Company Header -->
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-6">
+                                <i class="fa-solid fa-briefcase text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">NextPay Digital
+                                    Transformation Group JSC</h3>
+                                <p class="text-gray-600 dark:text-gray-400">11/2021 - Present</p>
+                                <p class="text-primary font-semibold">Mobile Developer Flutter</p>
+                            </div>
+                        </div>
+
+                        <!-- Projects Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- NextPharma -->
+                            <div class="bg-gray-50 dark:bg-dark-background-secondary p-6 rounded-lg">
+                                <h4 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">NextPharma –
+                                    Pharmacy Management Application</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                    A system that digitizes the entire medicine trading process, saving time, reducing
+                                    costs, and improving operational efficiency between pharmacies and suppliers.
+                                </p>
+                                <div class="space-y-2">
+                                    <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Key modules:</p>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
+                                        <li>• <strong>Purchasing app (for Pharmacies):</strong> Search & order drugs
+                                            from multiple suppliers, manage orders, track transaction history, receive
+                                            promotions, manage debt & imports.</li>
+                                        <li>• <strong>Sales app (for Suppliers):</strong> Manage products, update prices
+                                            & stock in real time, receive & process orders, track deliveries, revenue
+                                            statistics, customer debt reports.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- NextShop -->
+                            <div class="bg-gray-50 dark:bg-dark-background-secondary p-6 rounded-lg">
+                                <h4 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">NextShop – Retail
+                                    Management Application</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                    A sales management solution helping stores track business activities and manage
+                                    inventory effectively on mobile devices.
+                                </p>
+                                <div class="space-y-2">
+                                    <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Key modules:</p>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
+                                        <li>• Product management (variations, SKU, line items, etc.)</li>
+                                        <li>• Warehouse management</li>
+                                        <li>• Standard & quick sales order creation, invoice printing</li>
+                                        <li>• Order management</li>
+                                        <li>• Debt & revenue tracking</li>
+                                        <li>• Sales reporting, statistics, data export</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Next360 -->
+                            <div class="bg-gray-50 dark:bg-dark-background-secondary p-6 rounded-lg">
+                                <h4 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">Next360 – Merchant
+                                    Information Management Application</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                    A super-app for merchants integrating sub-apps in the NextPay ecosystem (NextShop,
+                                    NextPharma, mPOS, NextLend, etc.).
+                                </p>
+                                <div class="space-y-2">
+                                    <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Key modules:</p>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
+                                        <li>• Merchant information management</li>
+                                        <li>• Service registration for ecosystem apps</li>
+                                        <li>• Business performance tracking</li>
+                                        <li>• Store & merchant revenue statistics</li>
+                                        <li>• Store information management</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- VimoWork -->
+                            <div class="bg-gray-50 dark:bg-dark-background-secondary p-6 rounded-lg">
+                                <h4 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">VimoWork – E-Wallet
+                                    Application</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                    An e-payment app allowing users to top up, pay for services, shop online, transfer &
+                                    withdraw money.
+                                </p>
+                                <div class="space-y-2">
+                                    <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Key modules:</p>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
+                                        <li>• Base app setup & core screens</li>
+                                        <li>• Mobile top-up, utilities (water, electricity, 4G, etc.)</li>
+                                        <li>• Wallet deposit & withdrawal</li>
+                                        <li>• Transaction history management</li>
+                                        <li>• User information management</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- mPOS -->
+                            <div class="bg-gray-50 dark:bg-dark-background-secondary p-6 rounded-lg">
+                                <h4 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">mPOS – Payment
+                                    Solution Application</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                    Comprehensive payment solution for individuals & businesses accepting multiple
+                                    payment methods (credit/debit card, QR code, e-wallet).
+                                </p>
+                                <div class="space-y-2">
+                                    <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Key modules:</p>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
+                                        <li>• Installment payment via Flutter & mPOS SDK integration</li>
+                                        <li>• QR code payment generation</li>
+                                        <li>• Notifications management</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Tingbox.vn -->
+                            <div class="bg-gray-50 dark:bg-dark-background-secondary p-6 rounded-lg">
+                                <h4 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-3">Tingbox.vn (formerly
+                                    MPOS360) – Merchant Management Application</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                    A management app for mPOS partners to track transactions efficiently.
+                                </p>
+                                <div class="space-y-2">
+                                    <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Key modules:</p>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
+                                        <li>• Base app setup, main screens</li>
+                                        <li>• Registration & login</li>
+                                        <li>• Merchant onboarding</li>
+                                        <li>• User info & store management</li>
+                                        <li>• Tingbox device & bank account management</li>
+                                        <li>• Notifications management</li>
+                                        <li>• MQTT integration for real-time payment alerts</li>
+                                        <li>• Tingbox device transfer & account info update</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EPR Software Experience -->
+                <div class="mb-16">
+                    <div class="bg-white dark:bg-dark-background rounded-xl shadow-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mr-6">
+                                <i class="fa-solid fa-graduation-cap text-secondary text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">EPR Software JSC</h3>
+                                <p class="text-gray-600 dark:text-gray-400">06/2019 - 06/2020</p>
+                                <p class="text-secondary font-semibold">Android Developer Intern</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Developed ride-hailing application features including ride booking, user information
+                            management, activity management, and notification systems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Achievements Section -->
+            <div class="mt-20">
+                <h3 class="text-3xl font-bold text-center mb-12">Key Achievements</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-trophy text-primary text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-primary mb-3">Enterprise Mobile Applications</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Developed 6+ complex mobile applications for NextPay ecosystem including NextPharma,
+                            NextShop,
+                            Next360, VimoWork, mPOS, and Tingbox.vn, serving thousands of users across Vietnam.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-credit-card text-primary text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-primary mb-3">Payment & E-commerce Solutions</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Built comprehensive payment solutions and e-commerce platforms with real-time inventory
+                            management,
+                            order tracking, and multi-payment method integration.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-mobile-alt text-primary text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-primary mb-3">Cross-Platform Development</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Successfully delivered mobile applications for both iOS and Android platforms using Flutter,
+                            ensuring consistent user experience and reducing development time significantly.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-bolt text-primary text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-primary mb-3">Real-time Integration</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Implemented MQTT integration for real-time payment alerts and notifications, ensuring
+                            instant updates and seamless user experience across all applications.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-code-branch text-primary text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-primary mb-3">Diverse Project Portfolio</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Completed various freelance projects including fire alarm app, e-wallet app, flight
+                            management app,
+                            apartment & office management app, English learning app, and travel guide app.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-chart-line text-primary text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-primary mb-3">Performance Optimization</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Optimized mobile app performance resulting in faster load times and improved user
+                            experience across all target devices and platforms.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 translate-y-4 transition-all duration-500 opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Outstanding Projects</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 text-center mb-16">
+                Check out some of my recent work
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 - Tingbox.vn -->
+                <div
+                    class="bg-white dark:bg-dark-background rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+                    <div class="h-48 relative">
+                        <img src="assets/item1.jpeg" alt="Tingbox.vn App" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold mb-4">Tingbox.vn</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow">
+                            A management app for mPOS partners to track transactions efficiently with comprehensive
+                            merchant onboarding and real-time payment alerts.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Flutter</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Dart</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">GetX</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">ffmpeg</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#"
+                                class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors">
+                                View App
+                            </a>
+                            <a href="#"
+                                class="flex items-center text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                                <i class="fa-brands fa-github mr-2"></i>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 2 - mPOS -->
+                <div
+                    class="bg-white dark:bg-dark-background rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+                    <div class="h-48 relative">
+                        <img src="assets/item2.jpeg" alt="mPOS App" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold mb-4">mPOS - Payment Solution</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow">
+                            A comprehensive payment solution for individuals and businesses accepting multiple payment
+                            methods including credit/debit cards, QR codes, and e-wallets.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Flutter</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">SDK</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">QR
+                                Code</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Payment</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#"
+                                class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors">
+                                View App
+                            </a>
+                            <a href="#"
+                                class="flex items-center text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                                <i class="fa-brands fa-github mr-2"></i>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 3 - NextShop -->
+                <div
+                    class="bg-white dark:bg-dark-background rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+                    <div class="h-48 relative">
+                        <img src="assets/item3.png" alt="NextShop App" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold mb-4">NextShop - Retail Management</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow">
+                            A sales management solution helping stores track business activities and manage inventory
+                            effectively on mobile devices with comprehensive reporting features.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Flutter</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Dart</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Inventory</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 dark:bg-dark-background-secondary text-gray-600 dark:text-gray-400 rounded-full text-sm">Reports</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#"
+                                class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors">
+                                View App
+                            </a>
+                            <a href="#"
+                                class="flex items-center text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                                <i class="fa-brands fa-github mr-2"></i>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 translate-y-4 transition-all duration-500 opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Get In Touch</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 text-center mb-16">
+                Interested in working together? Let's connect
+            </p>
+
+            <!-- Contact Info Grid -->
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                    <!-- Email -->
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 text-center">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-envelope text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-200">Email</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-lg contact-text mb-4">
+                            nguyenhoanglam047@gmail.com</p>
+                        <a href="mailto:nguyenhoanglam047@gmail.com"
+                            class="inline-block px-8 py-3 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors">
+                            Send Email
+                        </a>
+                    </div>
+
+                    <!-- Phone -->
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 text-center">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-phone text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-200">Phone</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-lg contact-text mb-4">0981353061</p>
+                        <a href="tel:0981353061"
+                            class="inline-block px-8 py-3 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors">
+                            Call Now
+                        </a>
+                    </div>
+
+                    <!-- Location -->
+                    <div
+                        class="bg-white dark:bg-dark-background p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 text-center">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-map-location-dot text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-200">Location</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-lg contact-text mb-4">Hai Ba Trung, Ha Noi</p>
+                        <a href="https://maps.google.com/?q=Hai+Ba+Trung,+Ha+Noi" target="_blank"
+                            class="inline-block px-8 py-3 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors">
+                            View Map
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Media Section -->
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold mb-8 text-gray-800 dark:text-gray-200">Connect With Me</h3>
+                    <div class="flex justify-center space-x-6">
+                        <a href="#"
+                            class="w-16 h-16 bg-gray-100 dark:bg-dark-background-secondary rounded-full flex items-center justify-center text-gray-600 hover:text-primary dark:hover:text-primary dark:text-gray-400 transition-all duration-300 hover:bg-primary/10 hover:scale-110">
+                            <i class="fa-brands fa-github text-2xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-16 h-16 bg-gray-100 dark:bg-dark-background-secondary rounded-full flex items-center justify-center text-gray-600 hover:text-secondary dark:hover:text-secondary dark:text-gray-400 transition-all duration-300 hover:bg-secondary/10 hover:scale-110">
+                            <i class="fa-brands fa-linkedin text-2xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-16 h-16 bg-gray-100 dark:bg-dark-background-secondary rounded-full flex items-center justify-center text-gray-600 hover:text-accent dark:hover:text-accent dark:text-gray-400 transition-all duration-300 hover:bg-accent/10 hover:scale-110">
+                            <i class="fa-brands fa-twitter text-2xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-16 h-16 bg-gray-100 dark:bg-dark-background-secondary rounded-full flex items-center justify-center text-gray-600 hover:text-primary dark:hover:text-primary dark:text-gray-400 transition-all duration-300 hover:bg-primary/10 hover:scale-110">
+                            <i class="fa-brands fa-facebook text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 dark:bg-dark-background-secondary py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <span class="text-xl font-extrabold">Nguyen Hoang Lam</span>
+                    <span class="text-primary text-2xl ml-1">●</span>
+                </div>
+                <ul class="flex flex-wrap justify-center gap-6 mb-0">
+                    <li>
+                        <a href="#features"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">Showcase</a>
+                    </li>
+                    <li>
+                        <a href="#about"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">About</a>
+                    </li>
+                    <li>
+                        <a href="#education"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">Education</a>
+                    </li>
+                    <li>
+                        <a href="#skills"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">Skills</a>
+                    </li>
+                    <li>
+                        <a href="#experience"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">Experience</a>
+                    </li>
+                    <li>
+                        <a href="#projects"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">Projects</a>
+                    </li>
+                    <li>
+                        <a href="#contact"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">Contact</a>
+                    </li>
+                </ul>
+                <div class="flex gap-4">
+                    <a href="#"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="#"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="#"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center text-gray-600 dark:text-gray-400 text-sm">
+                <p>&copy; 2025 Nguyen Hoang Lam Portfolio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
