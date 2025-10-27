@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const commandSpan = document.querySelector('.command-text');
 
     if (terminalContainer && terminalContent && commandSpan) {
-        const commandText = "flutter create nextpay_app";
+        const commandText = "flutter create my_app";
 
         let i = 0;
         const typeCommand = () => {

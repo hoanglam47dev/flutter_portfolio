@@ -1,6 +1,6 @@
 # Flutter Developer Portfolio
 
-Chào mừng đến với trang portfolio cá nhân của **Nguyen Hoang Lam** - Flutter Mobile Developer với hơn 3 năm kinh nghiệm phát triển ứng dụng di động enterprise-level! 🚀📱
+Chào mừng đến với trang portfolio cá nhân của **Nguyen Hoang Lam** - Flutter Mobile Developer với hơn 4 năm kinh nghiệm phát triển ứng dụng di động enterprise-level! 🚀📱
 
 ## 👨‍💻 Về Tôi
 
@@ -16,7 +16,7 @@ Tôi là một Flutter Developer đam mê tạo ra những ứng dụng di độ
 ### 🏢 Kinh Nghiệm Làm Việc
 - **NextPay Digital Transformation Group JSC** (11/2021 - Hiện tại)
   - Mobile Developer Flutter
-  - Phát triển 6+ ứng dụng phức tạp: NextPharma, NextShop, Next360, VimoWork, mPOS, Tingbox.vn
+  - Phát triển 6+ ứng dụng: NextPharma, NextShop, Next360, VimoWork, mPOS, Tingbox.vn
 
 ### 🎓 Học Vấn
 - **Đại học Bách Khoa Hà Nội** (2014-2020)
